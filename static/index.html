@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>일정 자동 등록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>일정 자동 등록</h1>
+    <p>문자나 통화 내용을 붙여 넣으면 약속을 찾아 달력에 넣어 드려요.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>1. 대화 붙여 넣기</h2>
+      <textarea id="input" rows="10" placeholder="예)&#10;민수: 다음 주 금요일 저녁 7시에 강남역에서 밥 먹을래?&#10;나: 좋아! 11번 출구에서 보자"></textarea>
+      <div class="row">
+        <button id="extractBtn" class="primary">약속 찾기</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div id="resultArea" hidden>
+        <h2>2. 찾은 일정 확인</h2>
+        <p id="comment" class="comment"></p>
+        <div id="candidates"></div>
+        <div class="row">
+          <button id="saveBtn" class="primary">선택한 일정 등록</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="cal-head">
+        <button id="prevMonth" class="ghost" aria-label="이전 달">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" class="ghost" aria-label="다음 달">›</button>
+        <a class="ghost link" href="/calendar.ics" download>calendar.ics 받기</a>
+      </div>
+      <div class="cal-grid" id="calendar"></div>
+
+      <h2>등록된 일정</h2>
+      <ul id="eventList" class="event-list"></ul>
+    </section>
+  </main>
+
+  <template id="candidateTpl">
+    <div class="candidate">
+      <label class="check"><input type="checkbox" class="pick" checked> 등록</label>
+      <div class="fields">
+        <label class="wide">제목 <input class="f-title"></label>
+        <label>날짜 <input type="date" class="f-date"></label>
+        <label>시작 <input type="time" class="f-start"></label>
+        <label>끝 <input type="time" class="f-end"></label>
+        <label class="wide">장소 <input class="f-location"></label>
+        <label class="wide">함께 (쉼표로 구분) <input class="f-people"></label>
+        <label class="wide">메모 <input class="f-notes"></label>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
