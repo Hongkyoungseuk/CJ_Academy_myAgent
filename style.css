@@ -136,3 +136,23 @@ button.ghost:hover, .ghost:hover { background: var(--bg); }
 .event-list .actions { display: flex; gap: 4px; }
 .event-list .actions a, .event-list .actions button { font-size: 13px; padding: 4px 8px; }
 .event-list .empty { color: var(--muted); }
+
+/* 설정 (API 키) */
+.settings {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+.settings summary { cursor: pointer; font-weight: 600; }
+.settings-body { padding-top: 8px; }
+.settings-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.settings-row label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+.hint { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+.hint a { color: var(--accent); }
+
+/* 파일 내려받기 · 백업 */
+.files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.files button { font-size: 13px; padding: 6px 10px; }
+.files .spacer { flex: 1; }

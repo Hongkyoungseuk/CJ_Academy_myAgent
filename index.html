@@ -10,6 +10,30 @@
   <header class="top">
     <h1>일정 자동 등록</h1>
     <p>문자나 통화 내용을 붙여 넣으면 약속을 찾아 달력에 넣어 드려요.</p>
+
+    <details id="settings" class="settings">
+      <summary>설정 (Gemini API 키)</summary>
+      <div class="settings-body">
+        <p class="hint">
+          무료 키는 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서
+          Google 계정으로 로그인하면 받을 수 있어요. 키는 이 브라우저에만 저장되고 다른 곳으로 보내지 않아요.
+          대화 내용은 약속을 찾기 위해 Google Gemini로 보내져요.
+        </p>
+        <div class="settings-row">
+          <label>API 키 <input id="keyInput" type="password" autocomplete="off" placeholder="새 키를 붙여 넣으세요"></label>
+          <label>모델 <input id="modelInput" list="models"></label>
+          <datalist id="models">
+            <option value="gemini-3.5-flash-lite">
+            <option value="gemini-4-hydrogen">
+          </datalist>
+        </div>
+        <div class="row">
+          <button id="saveKeyBtn" class="primary">저장</button>
+          <button id="deleteKeyBtn">키 지우기</button>
+          <span id="keyState" class="status"></span>
+        </div>
+      </div>
+    </details>
   </header>
 
   <main class="layout">
@@ -36,9 +60,19 @@
         <button id="prevMonth" class="ghost" aria-label="이전 달">‹</button>
         <h2 id="monthTitle"></h2>
         <button id="nextMonth" class="ghost" aria-label="다음 달">›</button>
-        <a class="ghost link" href="/calendar.ics" download>calendar.ics 받기</a>
       </div>
       <div class="cal-grid" id="calendar"></div>
+
+      <div class="files">
+        <button id="downloadIcsBtn">calendar.ics 받기</button>
+        <button id="downloadMdBtn">schedule.md 받기</button>
+        <button id="folderBtn">폴더에 자동 저장</button>
+        <span class="spacer"></span>
+        <button id="exportBtn" class="ghost">백업 내보내기</button>
+        <button id="importBtn" class="ghost">백업 가져오기</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="folderState" class="hint"></p>
 
       <h2>등록된 일정</h2>
       <ul id="eventList" class="event-list"></ul>
